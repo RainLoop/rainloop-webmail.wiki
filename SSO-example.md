@@ -4,7 +4,7 @@ Code example:
 <?php
 
 // Enable RainLoop Api and include index file 
-define('RAINLOOP_INCLUDE_AS_API', true);
+$_ENV['RAINLOOP_INCLUDE_AS_API'] = false;
 include '/var/www/rainloop/index.php';
 
 //
