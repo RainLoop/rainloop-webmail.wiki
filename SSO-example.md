@@ -12,7 +12,6 @@ include '/var/www/rainloop/index.php';
 //
 // @param string $email
 // @param string $password
-// @param string $login = ''
 // @return string 
 //
 $ssoHash = \RainLoop\Api::GetUserSsoHash('user@yourdomain.com', 'super-puper-password');
