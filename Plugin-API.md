@@ -1,0 +1,1 @@
+Placeholder for the coming notes for Plugin documentation.
