@@ -4,7 +4,12 @@ If you are reading this it's likely you found this page while searching for alte
 
 Luckily Rainloop is a PHP 7 application which works well under High Sierra / Server 5.4.  Unluckily there's still no MacOS X installer, but it is not difficult to install if you are familiar with open source software or you are able to perform a few simple commands with the Terminal application and create and edit a few text files.
 
-For those of you who come from an open source background the principal problems you'll encounter when using MacOS is that files aren't in their familiar locations and Apple uses XML format ".plist" files for configuration.  MacOS X Server is comprised almost entirely of commonly used open source applications such as Apache, Dovecot and Postfix -- but to configure them successfully, and especially to do so in such a way that the Server application can properly control them, requires that you know where the files are, how Apple breaks them up to provide better modularity, and how to construct the requisit .plist files.
+For those of you who come from an open source background you will at first be pleased to learn that MacOS X Server is comprised almost entirely of commonly used open source applications such as Apache, Dovecot and Postfix.  If you dive it and try to make changes as you might when using Linux, however, you'll rapidly learn that:
+
+* Configuration files aren't in their familiar UNIXey locations.
+* Apple uses unique XML-format ".plist" files for at least some parts of configuration.
+* Some configuration files are generated or automatically edited by the Server application.
+* Some configuration files are broken into smaller components for easier management by the Server application.
 
 Don't be daunted by the lack of an installer or be intimidated by having to do some things The Apple Way.  Rainloop is not difficult to install with a little bit of guidance.
 
