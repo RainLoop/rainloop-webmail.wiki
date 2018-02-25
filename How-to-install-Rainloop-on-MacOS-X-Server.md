@@ -8,7 +8,7 @@ For those of you who come from an open source background you will at first be pl
 
 * Configuration files aren't in their familiar UNIXey locations.
 * Apple uses unique XML-format ".plist" files for at least some parts of configuration.
-* Some configuration files are generated or automatically edited by the Server application.
+* Some configuration files are generated or edited by the Server application.
 * Some configuration files are broken into smaller components for easier management by the Server application.
 
 Don't be daunted by the lack of an installer or be intimidated by having to do some things The Apple Way.  Rainloop is not difficult to install with a little bit of guidance.
