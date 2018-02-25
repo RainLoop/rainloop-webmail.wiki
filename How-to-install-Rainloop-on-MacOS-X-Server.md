@@ -1,4 +1,3 @@
-# How to install Rainloop on Mac OS X Server
 Those of us who use MacOS X are spoiled most of the time by the ready availability of point-and-click installers.  We often choose our open source applications solely on the availability of such an installer.  Unfortunately there is no MacOS X installer for Rainloop, so until recently there was little reason for MacOS users to pick Rainloop.
 
 If you are reading this it's likely you found this page while searching for alternatives to the popular Roundcube web mail application for which Topidesk created a MacOS X installer.  Roundcube became nonfunctional under MacOS X High Sierra because Roundcube requires PHP 5, a feature that was removed in Server 5.4 with no easy option to enable it again.  While Roundcube still installs just fine it gives only the dreaded (and not especially informative) "No data saved" error if you try to use it.
