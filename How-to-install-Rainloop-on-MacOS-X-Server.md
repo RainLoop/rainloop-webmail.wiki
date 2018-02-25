@@ -76,7 +76,7 @@ The WebApp needs an Apache configuration file stub.  Create /usr/local/www/rainl
       Deny from all
     </Directory>
 
-## Step 3: Create the com.github.rainloop.plist file
+## Step 3: Create com.github.rainloop.plist
 The final integration step is to create the plist file that MacOS X Server will use to configure its version of Apache and provide the information that Server needs to turn the web application on and off.  This file specifies:
 
 * The name of the WebApp that will be displayed by the Server application.
