@@ -23,7 +23,9 @@ First, launch Terminal and use its shell to create an installation directory for
 Next, unpack Rainloop into that directory.  (This example unpacks the Community package available from www.rainloop.net, but to my knowledge the only difference between that and a GitHub package is whether you get a zip or a tar file.)
 
     $ cd /usr/local/www/rainloop/WebApp
-    $ sudo unzip -l rainloop-community-latest.zip
+    $ sudo curl http://www.rainloop.net/repository/webmail/rainloop-community-latest.zip --output rainloop-community-latest.zip
+    $ sudo unzip rainloop-community-latest.zip
+    $ sudo rm rainloop-community-latest.zip
 
 Set the file permissions for the web application:
 
