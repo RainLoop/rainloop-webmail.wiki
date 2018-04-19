@@ -14,7 +14,7 @@ For those of you who come from an open source background you will at first be pl
 Don't be daunted by the lack of an installer or be intimidated by having to do some things The Apple Way.  Rainloop is not difficult to install with a little bit of guidance.
 
 ## Step 1: Create the web application directory and install Rainloop
-Apple prefers to install web applications in /Library/Server/Web/WebApps.  Even though Apple has done a very good job of not destroying customized configurations and data, I am still leery of putting much in the way of non-Apple code or data under /Library/Server.  Accordingly these instructions document how to put it in /usr/local/www instead.
+Apple prefers to install web applications in /Library/Server/Web/Data/WebApps.  Even though Apple has done a very good job of not destroying customized configurations and data, I am still leery of putting much in the way of non-Apple code or data under /Library/Server.  Accordingly these instructions document how to put it in /usr/local/www instead.
 
 First, launch Terminal and use its shell to create an installation directory for the Rainloop WebApp:
 
