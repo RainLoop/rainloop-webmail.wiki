@@ -106,7 +106,7 @@ Create /Library/Server/Web/Config/apache2/webapps/com.github.rainloop.plist with
         <string>php7_module</string>
       </array>
       <key>installationIndicatorFilePath</key>
-      <string>/usr/local/www/rainloop/httpd.rainloop.conf</string>
+      <string>/usr/local/rainloop/httpd.rainloop.conf</string>
       <key>sslPolicy</key>    <!-- Determines webapp SSL behavior -->
       <integer>0</integer>    <!-- 0: default, UseSSLWhenEnabled -->
                               <!-- 1: UseSSLAlways -->
