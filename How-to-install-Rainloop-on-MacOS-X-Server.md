@@ -150,3 +150,143 @@ The four values that must be changed are all found in two pairs in the [labs] se
 These settings will be live as soon as you save the application.ini file, after which you should (finally!) be able to login to Rainloop at:
 
     https://example.com/rainloop
+
+## Scripts
+I have created two scripts for installation and deinstallation,
+enjoy
+Thorsten.
+
+**install.sh**
+
+	#!/bin/bash
+		
+	usrid=`id -u`
+	
+	if [[ ${usrid} -ne 0 ]]
+	then
+			echo "This script will install Rainloop web mailer on Mac OS X Server"
+			echo "It must be called as root i.e. invoked with sudo"
+			echo "Usage: sudo $0"
+			exit 0
+	fi
+	
+	if [[ ! -d /usr/local/www/rainloop/WebApp ]]
+	then
+			mkdir -p /usr/local/www/rainloop/WebApp
+			cd /usr/local/www/rainloop/WebApp
+			curl http://www.rainloop.net/repository/webmail/rainloop-community-latest.zip --output rainloop-community-latest.zip
+			unzip rainloop-community-latest.zip
+			rm rainloop-community-latest.zip
+			find . -type d -exec chmod 755 {} \;
+			find . -type f -exec chmod 644 {} \;
+			chown -R root:_www .
+			chmod 775 data
+	fi
+	
+	if [[ ! -f /usr/local/www/rainloop/httpd.rainloop.conf ]]
+	then
+			cat > /usr/local/www/rainloop/httpd.rainloop.conf <<EOF1
+	Alias "/rainloop" "/usr/local/www/rainloop/WebApp"
+	
+	<Directory "/usr/local/www/rainloop/WebApp">
+	 AllowOverride All
+	 Options -Indexes +FollowSymLinks
+	
+	  <IfModule mod_php7.c>
+		# PHP errors are suppressed by default on MacOS X Server, which makes debugging
+		# installation or runtime problems much more difficult.  This enables them and
+		# writes them to the Apache error log.
+		php_flag   log_errors  On
+		php_value  error_log   /var/log/apache2/error_log
+	
+		# Users regularly want to upload large-ish media.  This boost the upload/post
+		# limits to more modern values.
+		php_value  upload_max_filesize   50M
+		php_value  post_max_size         51M
+	
+		# Give a somewhat more generous memory limit so that it is very unlikely to
+		# fail needlessly.  If you are running a large installation you may want to use
+		# a less generous value.
+		php_value  memory_limit         256M
+	  </IfModule>
+	</Directory>
+	
+	# The Rainloop data directory MUST NOT be accessible from the outside.                                                                               
+	<Directory "/usr/local/rainloop/WebApp/data">
+	  Order allow,deny
+	  Deny from all
+	</Directory>
+	EOF1
+	fi
+	
+	if [[ ! -f /Library/Server/Web/Config/apache2/webapps/com.github.rainloop.plist ]]
+	then
+			cat > /Library/Server/Web/Config/apache2/webapps/com.github.rainloop.plist <<EOF2
+	<?xml version="1.0" encoding="UTF-8"?>
+	<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+	
+	<plist version="1.0">
+	<dict> 
+	  <key>includeFiles</key>
+	  <array>
+		<string>/usr/local/www/rainloop/httpd.rainloop.conf</string>
+	  </array>
+	  <key>name</key>
+	  <string>com.github.rainloop</string>
+	  <key>displayName</key>
+	  <string>Rainloop Web Mail</string>       
+	  <key>requiredModuleNames</key>
+	  <array>
+		<string>php7_module</string>
+	  </array>
+	  <key>installationIndicatorFilePath</key>
+	  <string>/usr/local/www/rainloop/httpd.rainloop.conf</string>
+	  <key>sslPolicy</key>    <!-- Determines webapp SSL behavior -->
+	  <integer>0</integer>    <!-- 0: default, UseSSLWhenEnabled -->
+							  <!-- 1: UseSSLAlways -->
+							  <!-- 2: UseSSLOnlyWhenCertificateIsTrustable -->
+							  <!-- 3: UseSSLNever -->
+							  <!-- 4: UseSSLAndNonSSL -->
+	</dict>
+	</plist>
+	EOF2
+	fi
+	
+	# stop web service
+	serveradmin stop web
+	# start up newly web app and update apache config files
+	webappctl start com.github.rainloop
+	# start web service
+	serveradmin start web
+	APACHECTL=$(command -v server-apachectl || command -v apachectl)
+	"$APACHECTL" graceful
+	
+	# open admin page for initial set up
+	open https://localhost/rainloop/?admin
+
+**uninstall.sh**
+
+	#!/bin/bash
+	
+	usrid=`id -u`
+	
+	if [[ ${usrid} -ne 0 ]]
+	then
+			echo "This script will uninstall Rainloop web mailer from Mac OS X Server"
+			echo "It must be called as root i.e. invoked with sudo"
+			echo "Usage: sudo $0"
+			exit 0
+	fi
+	
+	serveradmin stop web
+	webappctl stop com.github.rainloop
+	
+	rm /usr/local/www/rainloop/httpd.rainloop.conf
+	rm /Library/Server/Web/Config/apache2/webapps/com.github.rainloop.plist
+	rm -rf /usr/local/www/rainloop/WebApp
+	
+	serveradmin start web
+	
+	APACHECTL=$(command -v server-apachectl || command -v apachectl)
+	
+	"$APACHECTL" graceful
