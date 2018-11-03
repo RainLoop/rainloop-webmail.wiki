@@ -254,6 +254,8 @@ Thorsten.
 	
 	# stop web service
 	serveradmin stop web
+	# adjust config file
+	sed -i .bak -e "s/imap_use_auth_plain' => array(true)/imap_use_auth_plain' => array(false)/;s/imap_use_auth_cram_md5' => array(false)/imap_use_auth_cram_md5' => array(true)/;s/smtp_use_auth_plain' => array(true)/smtp_use_auth_plain' => array(false)/;s/smtp_use_auth_cram_md5' => array(false)/smtp_use_auth_cram_md5' => array(true)/" /usr/local/www/rainloop/WebApp/rainloop/v/1.12.1/app/libraries/RainLoop/Config/Application.php
 	# start up newly web app and update apache config files
 	webappctl start com.github.rainloop
 	# start web service
